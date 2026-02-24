@@ -1,0 +1,1480 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" x-data="{ darkMode: true, mobileMenu: false, loading: true }" 
+      :class="{ 'dark': darkMode }" 
+      class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karl Kevin Bacon | Full-Stack Developer & IT Specialist</title>
+    <meta name="description" content="Portfolio of Karl Kevin Bacon – Full-Stack Developer, IT Specialist, and AI Enthusiast with 5+ years of experience.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 400: '#22d3ee', 500: '#06b6d4', 600: '#0891b2' },
+                        accent: { 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed' },
+                        dark: { 800: '#1e1b2e', 900: '#0f0d1a', 950: '#080613' },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'gradient': 'gradient 8s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px #06b6d4, 0 0 10px #06b6d4' },
+                            '100%': { boxShadow: '0 0 20px #06b6d4, 0 0 40px #06b6d4' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Devicons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        [x-cloak] { display: none !important; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f0d1a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #06b6d4, #8b5cf6); border-radius: 4px; }
+
+        /* Loading screen */
+        .loader-wrapper {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #080613;
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .loader-wrapper.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-ring {
+            width: 60px; height: 60px;
+            border: 3px solid transparent;
+            border-top-color: #06b6d4; border-bottom-color: #8b5cf6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #22d3ee, #a78bfa, #f472b6);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 4s ease infinite;
+        }
+
+        /* Glowing border */
+        .glow-border {
+            position: relative;
+        }
+        .glow-border::before {
+            content: ''; position: absolute; inset: -2px;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6, #f472b6, #06b6d4);
+            background-size: 400% 400%;
+            border-radius: inherit; z-index: -1;
+            animation: gradient 4s ease infinite;
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .glow-border:hover::before { opacity: 1; }
+
+        /* Card glass */
+        .glass {
+            background: rgba(30, 27, 46, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .dark .glass {
+            background: rgba(30, 27, 46, 0.6);
+        }
+        html:not(.dark) .glass {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+
+        /* Typewriter cursor */
+        .typewriter-cursor {
+            display: inline-block; width: 3px; height: 1em;
+            background: #06b6d4; margin-left: 2px;
+            animation: blink 0.8s step-end infinite;
+            vertical-align: text-bottom;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Skill bar fill */
+        .skill-fill { transition: width 1.5s ease-in-out; }
+
+        /* Tilt card hover */
+        .tilt-card { transition: transform 0.3s ease; transform-style: preserve-3d; }
+
+        /* Nav blur */
+        .nav-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+
+        /* Light mode overrides */
+        html:not(.dark) body { background: #f8fafc; color: #1e293b; }
+        html:not(.dark) .nav-blur { background: rgba(248,250,252,0.8); }
+        html:not(.dark) .loader-wrapper { background: #f8fafc; }
+        html:not(.dark) ::-webkit-scrollbar-track { background: #f1f5f9; }
+
+        /* Smooth theme transition */
+        * { transition-property: background-color, border-color, color; transition-duration: 0.3s; }
+
+        /* Hero mesh gradient */
+        .hero-gradient {
+            background: radial-gradient(ellipse at 20% 50%, rgba(6,182,212,0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 80%, rgba(244,114,182,0.1) 0%, transparent 50%);
+        }
+    </style>
+</head>
+
+<body class="dark:bg-dark-950 bg-slate-50 dark:text-white text-slate-800 font-sans overflow-x-hidden">
+
+<!-- ============ LOADING SCREEN ============ -->
+<div class="loader-wrapper" :class="{ 'hidden': !loading }" x-init="setTimeout(() => loading = false, 1500)">
+    <div class="text-center">
+        <div class="loader-ring mx-auto mb-4"></div>
+        <p class="text-cyan-400 font-mono text-sm tracking-widest">LOADING PORTFOLIO</p>
+    </div>
+</div>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="fixed top-0 w-full z-50 nav-blur dark:bg-dark-950/80 bg-slate-50/80 border-b dark:border-white/5 border-slate-200/50"
+     x-data="{ scrolled: false, activeSection: 'hero' }"
+     @scroll.window="scrolled = (window.scrollY > 50)"
+     :class="{ 'shadow-lg shadow-cyan-500/5': scrolled }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-20">
+            <!-- Logo -->
+            <a href="#hero" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-500 flex items-center justify-center font-bold text-white text-lg group-hover:scale-110 transition-transform">
+                    K
+                </div>
+                <span class="font-bold text-lg hidden sm:block dark:text-white text-slate-800">
+                    Kevin<span class="text-cyan-500">.dev</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-1">
+                {% for section in "hero,about,skills,projects,testimonials,contact"|make_list %}
+                {% endfor %}
+                <a href="#hero" class="nav-link px-4 py-2 rounded-lg text-sm font-medium dark:text-gray-300 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Home</a>
+                <a href="#about" class="nav-link px-4 py-2 rounded-lg text-sm font-medium dark:text-gray-300 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">About</a>
+                <a href="#skills" class="nav-link px-4 py-2 rounded-lg text-sm font-medium dark:text-gray-300 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#projects" class="nav-link px-4 py-2 rounded-lg text-sm font-medium dark:text-gray-300 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#testimonials" class="nav-link px-4 py-2 rounded-lg text-sm font-medium dark:text-gray-300 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Reviews</a>
+                <a href="#contact" class="nav-link px-4 py-2 rounded-lg text-sm font-medium dark:text-gray-300 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Contact</a>
+            </div>
+
+            <!-- Right side -->
+            <div class="flex items-center gap-3">
+                <!-- Dark/Light Toggle -->
+                <button @click="darkMode = !darkMode"
+                        class="w-10 h-10 rounded-xl dark:bg-white/5 bg-slate-200/50 flex items-center justify-center dark:text-yellow-400 text-slate-600 hover:scale-110 transition-all"
+                        :title="darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+                    <i :class="darkMode ? 'fas fa-sun' : 'fas fa-moon'" class="text-lg"></i>
+                </button>
+
+                <!-- Mobile menu toggle -->
+                <button @click="mobileMenu = !mobileMenu" class="md:hidden w-10 h-10 rounded-xl dark:bg-white/5 bg-slate-200/50 flex items-center justify-center">
+                    <i :class="mobileMenu ? 'fas fa-times' : 'fas fa-bars'" class="dark:text-white text-slate-800"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div x-show="mobileMenu" x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 -translate-y-4"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 translate-y-0"
+         x-transition:leave-end="opacity-0 -translate-y-4"
+         @click.away="mobileMenu = false"
+         class="md:hidden dark:bg-dark-900/95 bg-white/95 nav-blur border-t dark:border-white/5 border-slate-200">
+        <div class="px-4 py-4 space-y-1">
+            <a href="#hero" @click="mobileMenu = false" class="block px-4 py-3 rounded-lg dark:text-gray-300 text-slate-600 hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">Home</a>
+            <a href="#about" @click="mobileMenu = false" class="block px-4 py-3 rounded-lg dark:text-gray-300 text-slate-600 hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">About</a>
+            <a href="#skills" @click="mobileMenu = false" class="block px-4 py-3 rounded-lg dark:text-gray-300 text-slate-600 hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">Skills</a>
+            <a href="#projects" @click="mobileMenu = false" class="block px-4 py-3 rounded-lg dark:text-gray-300 text-slate-600 hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">Projects</a>
+            <a href="#testimonials" @click="mobileMenu = false" class="block px-4 py-3 rounded-lg dark:text-gray-300 text-slate-600 hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">Reviews</a>
+            <a href="#contact" @click="mobileMenu = false" class="block px-4 py-3 rounded-lg dark:text-gray-300 text-slate-600 hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ============ HERO SECTION ============ -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Particle Canvas -->
+    <div id="particles-js" class="absolute inset-0 z-0"></div>
+
+    <!-- Mesh Gradient Background -->
+    <div class="absolute inset-0 hero-gradient z-0"></div>
+
+    <!-- Animated grid -->
+    <div class="absolute inset-0 z-0 opacity-[0.03]"
+         style="background-image: linear-gradient(rgba(6,182,212,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.3) 1px, transparent 1px); background-size: 60px 60px;">
+    </div>
+
+    <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+        <!-- Greeting -->
+        <div data-aos="fade-down" data-aos-delay="200" class="mb-6">
+            <span class="inline-block px-5 py-2 rounded-full dark:bg-white/5 bg-slate-200/50 dark:text-cyan-400 text-cyan-600 font-mono text-sm border dark:border-cyan-500/20 border-cyan-500/30">
+                <i class="fas fa-terminal mr-2"></i>Hello, World! I'm
+            </span>
+        </div>
+
+        <!-- Name -->
+        <h1 data-aos="fade-up" data-aos-delay="400" class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight">
+            <span class="dark:text-white text-slate-800">Karl Kevin</span><br>
+            <span class="gradient-text">Bacon</span>
+        </h1>
+
+        <!-- Typewriter -->
+        <div data-aos="fade-up" data-aos-delay="600" class="mb-8 h-8">
+            <p class="text-lg sm:text-xl md:text-2xl dark:text-gray-400 text-slate-500 font-light">
+                <span x-data="typewriter()" x-init="start()" x-text="displayText" class="font-mono"></span>
+                <span class="typewriter-cursor"></span>
+            </p>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div data-aos="fade-up" data-aos-delay="800" class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <a href="#projects"
+               class="group relative inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-500 to-violet-500 rounded-xl text-white font-semibold overflow-hidden transition-all hover:shadow-lg hover:shadow-cyan-500/25 hover:scale-105">
+                <span class="relative z-10">View My Work</span>
+                <i class="fas fa-arrow-right relative z-10 group-hover:translate-x-1 transition-transform"></i>
+                <div class="absolute inset-0 bg-gradient-to-r from-violet-500 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </a>
+            <a href="#contact"
+               class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border-2 dark:border-white/10 border-slate-300 dark:text-white text-slate-700 font-semibold hover:border-cyan-500 hover:text-cyan-500 dark:hover:text-cyan-400 transition-all hover:scale-105">
+                <i class="fas fa-paper-plane"></i>
+                Get In Touch
+            </a>
+        </div>
+
+        <!-- Social Links -->
+        <div data-aos="fade-up" data-aos-delay="1000" class="flex justify-center gap-4">
+            <a href="https://linkedin.com/in/karl-kevin-bacon-595131327" target="_blank"
+               class="w-12 h-12 rounded-xl dark:bg-white/5 bg-slate-200/50 flex items-center justify-center dark:text-gray-400 text-slate-500 hover:text-cyan-500 dark:hover:text-cyan-400 hover:scale-110 hover:bg-cyan-500/10 transition-all">
+                <i class="fab fa-linkedin-in text-xl"></i>
+            </a>
+            <a href="https://github.com/kkcbacon" target="_blank"
+               class="w-12 h-12 rounded-xl dark:bg-white/5 bg-slate-200/50 flex items-center justify-center dark:text-gray-400 text-slate-500 hover:text-cyan-500 dark:hover:text-cyan-400 hover:scale-110 hover:bg-cyan-500/10 transition-all">
+                <i class="fab fa-github text-xl"></i>
+            </a>
+            <a href="mailto:karlkevincbacon@gmail.com"
+               class="w-12 h-12 rounded-xl dark:bg-white/5 bg-slate-200/50 flex items-center justify-center dark:text-gray-400 text-slate-500 hover:text-cyan-500 dark:hover:text-cyan-400 hover:scale-110 hover:bg-cyan-500/10 transition-all">
+                <i class="fas fa-envelope text-xl"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10" data-aos="fade-up" data-aos-delay="1200">
+        <a href="#about" class="flex flex-col items-center gap-2 dark:text-gray-500 text-slate-400 hover:text-cyan-500 transition-colors">
+            <span class="text-xs font-mono tracking-widest uppercase">Scroll</span>
+            <i class="fas fa-chevron-down animate-bounce-slow"></i>
+        </a>
+    </div>
+</section>
+
+<!-- ============ ABOUT SECTION ============ -->
+<section id="about" class="relative py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="inline-block px-4 py-1.5 rounded-full dark:bg-cyan-500/10 bg-cyan-50 text-cyan-500 font-mono text-sm mb-4">
+                <i class="fas fa-user mr-2"></i>About Me
+            </span>
+            <h2 class="text-4xl md:text-5xl font-bold dark:text-white text-slate-800">
+                Get To Know <span class="gradient-text">Me</span>
+            </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <!-- About Content -->
+            <div data-aos="fade-right">
+                <div class="glass rounded-2xl p-8 lg:p-10">
+                    <h3 class="text-2xl font-bold mb-4 dark:text-white text-slate-800">
+                        Full-Stack Developer & <span class="text-cyan-500">IT Specialist</span>
+                    </h3>
+                    <p class="dark:text-gray-300 text-slate-600 leading-relaxed mb-6">
+                        Innovative Full-Stack Developer with <strong class="text-cyan-500">5+ years</strong> of experience
+                        delivering digital systems for government and education sectors. I specialize in building
+                        secure, scalable web applications using <strong class="text-cyan-500">Django Python</strong>
+                        and modern frontend technologies.
+                    </p>
+                    <p class="dark:text-gray-300 text-slate-600 leading-relaxed mb-8">
+                        I'm passionate about integrating AI-powered tools to accelerate production, automate workflows,
+                        and enhance system performance. Currently serving as Project Development Officer at
+                        <strong class="text-cyan-500">DSWD Caraga</strong>, where I lead the development of critical
+                        government systems.
+                    </p>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="text-center p-4 rounded-xl dark:bg-white/5 bg-slate-100">
+                            <div class="text-3xl font-black gradient-text" x-data="counter(5)" x-intersect.once="start()" x-text="current + '+'">5+</div>
+                            <div class="text-sm dark:text-gray-400 text-slate-500 mt-1">Years Exp.</div>
+                        </div>
+                        <div class="text-center p-4 rounded-xl dark:bg-white/5 bg-slate-100">
+                            <div class="text-3xl font-black gradient-text" x-data="counter(10)" x-intersect.once="start()" x-text="current + '+'">10+</div>
+                            <div class="text-sm dark:text-gray-400 text-slate-500 mt-1">Projects</div>
+                        </div>
+                        <div class="text-center p-4 rounded-xl dark:bg-white/5 bg-slate-100">
+                            <div class="text-3xl font-black gradient-text" x-data="counter(6)" x-intersect.once="start()" x-text="current + '+'">6+</div>
+                            <div class="text-sm dark:text-gray-400 text-slate-500 mt-1">Certifications</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Timeline -->
+            <div data-aos="fade-left">
+                <h3 class="text-xl font-bold mb-6 dark:text-white text-slate-800 flex items-center gap-2">
+                    <i class="fas fa-briefcase text-cyan-500"></i> Experience Timeline
+                </h3>
+                <div class="space-y-6 relative">
+                    <!-- Timeline line -->
+                    <div class="absolute left-[17px] top-2 bottom-2 w-0.5 bg-gradient-to-b from-cyan-500 via-violet-500 to-pink-500"></div>
+
+                    {% for exp in experiences %}
+                    <div class="relative pl-12" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:forloop.counter0 }}00">
+                        <!-- Timeline dot -->
+                        <div class="absolute left-2 top-1.5 w-[14px] h-[14px] rounded-full bg-gradient-to-br from-cyan-500 to-violet-500 border-2 dark:border-dark-950 border-slate-50 z-10"></div>
+
+                        <div class="glass rounded-xl p-5 hover:scale-[1.02] transition-transform">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-mono px-2 py-0.5 rounded-full dark:bg-cyan-500/10 bg-cyan-50 text-cyan-500">
+                                    {{ exp.year_range }}
+                                </span>
+                                {% if exp.is_current %}
+                                <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-green-500/10 text-green-400">Current</span>
+                                {% endif %}
+                            </div>
+                            <h4 class="font-bold dark:text-white text-slate-800">{{ exp.title }}</h4>
+                            <p class="text-sm dark:text-gray-400 text-slate-500">{{ exp.organization }}</p>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="relative pl-12" data-aos="fade-up">
+                        <div class="absolute left-2 top-1.5 w-[14px] h-[14px] rounded-full bg-gradient-to-br from-cyan-500 to-violet-500 border-2 dark:border-dark-950 border-slate-50 z-10"></div>
+                        <div class="glass rounded-xl p-5">
+                            <span class="text-xs font-mono px-2 py-0.5 rounded-full dark:bg-cyan-500/10 bg-cyan-50 text-cyan-500">2024 – Present</span>
+                            <h4 class="font-bold dark:text-white text-slate-800 mt-2">Project Development Officer II – ITO</h4>
+                            <p class="text-sm dark:text-gray-400 text-slate-500">DSWD Field Office Caraga</p>
+                        </div>
+                    </div>
+                    <div class="relative pl-12" data-aos="fade-up" data-aos-delay="100">
+                        <div class="absolute left-2 top-1.5 w-[14px] h-[14px] rounded-full bg-gradient-to-br from-cyan-500 to-violet-500 border-2 dark:border-dark-950 border-slate-50 z-10"></div>
+                        <div class="glass rounded-xl p-5">
+                            <span class="text-xs font-mono px-2 py-0.5 rounded-full dark:bg-cyan-500/10 bg-cyan-50 text-cyan-500">2022 – 2023</span>
+                            <h4 class="font-bold dark:text-white text-slate-800 mt-2">Administrative Assistant (IT Support)</h4>
+                            <p class="text-sm dark:text-gray-400 text-slate-500">DSWD Field Office Caraga</p>
+                        </div>
+                    </div>
+                    <div class="relative pl-12" data-aos="fade-up" data-aos-delay="200">
+                        <div class="absolute left-2 top-1.5 w-[14px] h-[14px] rounded-full bg-gradient-to-br from-cyan-500 to-violet-500 border-2 dark:border-dark-950 border-slate-50 z-10"></div>
+                        <div class="glass rounded-xl p-5">
+                            <span class="text-xs font-mono px-2 py-0.5 rounded-full dark:bg-cyan-500/10 bg-cyan-50 text-cyan-500">2019 – 2022</span>
+                            <h4 class="font-bold dark:text-white text-slate-800 mt-2">IT Staff / Programmer / IT Instructor</h4>
+                            <p class="text-sm dark:text-gray-400 text-slate-500">Saint Joseph Institute of Technology</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SKILLS SECTION ============ -->
+<section id="skills" class="relative py-24 lg:py-32 dark:bg-dark-900/50 bg-slate-100/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="inline-block px-4 py-1.5 rounded-full dark:bg-violet-500/10 bg-violet-50 text-violet-500 font-mono text-sm mb-4">
+                <i class="fas fa-code mr-2"></i>Skills & Expertise
+            </span>
+            <h2 class="text-4xl md:text-5xl font-bold dark:text-white text-slate-800">
+                My <span class="gradient-text">Tech Stack</span>
+            </h2>
+        </div>
+
+        <!-- Skill Categories -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" x-data="{ hoveredSkill: null }">
+            {% for cat_key, cat_label in skill_categories %}
+            <div class="glass rounded-2xl p-6 hover:scale-[1.02] transition-all group" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+                <h3 class="text-lg font-bold mb-4 dark:text-white text-slate-800 flex items-center gap-2">
+                    {% if cat_key == 'language' %}
+                    <i class="fas fa-code text-cyan-500"></i>
+                    {% elif cat_key == 'database' %}
+                    <i class="fas fa-database text-violet-500"></i>
+                    {% elif cat_key == 'tool' %}
+                    <i class="fas fa-tools text-pink-500"></i>
+                    {% elif cat_key == 'creative' %}
+                    <i class="fas fa-palette text-yellow-500"></i>
+                    {% elif cat_key == 'specialty' %}
+                    <i class="fas fa-star text-green-500"></i>
+                    {% endif %}
+                    {{ cat_label }}
+                </h3>
+                <div class="space-y-3">
+                    {% for skill in skills %}
+                    {% if skill.category == cat_key %}
+                    <div x-intersect.once="$el.querySelector('.skill-fill').style.width = '{{ skill.proficiency }}%'"
+                         @mouseenter="hoveredSkill = '{{ skill.name }}'"
+                         @mouseleave="hoveredSkill = null">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-sm font-medium dark:text-gray-300 text-slate-600">{{ skill.name }}</span>
+                            <span class="text-xs font-mono dark:text-gray-500 text-slate-400" 
+                                  x-show="hoveredSkill === '{{ skill.name }}'"
+                                  x-transition>{{ skill.proficiency }}%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full dark:bg-white/5 bg-slate-200 overflow-hidden">
+                            <div class="skill-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-violet-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            {% if not skills %}
+            <!-- Fallback static skills when DB is empty -->
+            <div class="glass rounded-2xl p-6 hover:scale-[1.02] transition-all" data-aos="fade-up">
+                <h3 class="text-lg font-bold mb-4 dark:text-white text-slate-800 flex items-center gap-2">
+                    <i class="fas fa-code text-cyan-500"></i> Languages & Frameworks
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    {% for tech in "Python,Django,JavaScript,Java,C#,AJAX,VB.NET"|make_list %}
+                    {% endfor %}
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">Python (Django)</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">JavaScript</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">Java</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">AJAX</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">C#</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">VB.NET</span>
+                </div>
+            </div>
+            <div class="glass rounded-2xl p-6 hover:scale-[1.02] transition-all" data-aos="fade-up" data-aos-delay="100">
+                <h3 class="text-lg font-bold mb-4 dark:text-white text-slate-800 flex items-center gap-2">
+                    <i class="fas fa-database text-violet-500"></i> Databases
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-violet-500/10 hover:text-violet-500 transition-colors">MySQL</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-violet-500/10 hover:text-violet-500 transition-colors">PostgreSQL</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-violet-500/10 hover:text-violet-500 transition-colors">SQLite</span>
+                </div>
+            </div>
+            <div class="glass rounded-2xl p-6 hover:scale-[1.02] transition-all" data-aos="fade-up" data-aos-delay="200">
+                <h3 class="text-lg font-bold mb-4 dark:text-white text-slate-800 flex items-center gap-2">
+                    <i class="fas fa-tools text-pink-500"></i> Tools & Platforms
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-pink-500/10 hover:text-pink-500 transition-colors">Git</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-pink-500/10 hover:text-pink-500 transition-colors">AWS</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-pink-500/10 hover:text-pink-500 transition-colors">Heroku</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-pink-500/10 hover:text-pink-500 transition-colors">Postman</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-pink-500/10 hover:text-pink-500 transition-colors">VS Code</span>
+                    <span class="px-3 py-1.5 rounded-lg dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600 text-sm font-medium hover:bg-pink-500/10 hover:text-pink-500 transition-colors">VMware</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Certifications -->
+        <div class="mt-16" data-aos="fade-up">
+            <h3 class="text-2xl font-bold text-center mb-8 dark:text-white text-slate-800">
+                <i class="fas fa-certificate text-yellow-500 mr-2"></i>Certifications & Training
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {% for cert in certifications %}
+                <div class="glass rounded-xl p-4 flex items-center gap-3 hover:scale-[1.02] transition-transform" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0 }}50">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-award text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium dark:text-white text-slate-800 text-sm">{{ cert.title }}</p>
+                        <p class="text-xs dark:text-gray-400 text-slate-500">{{ cert.issuer }} • {{ cert.year }}</p>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="glass rounded-xl p-4 flex items-center gap-3 hover:scale-[1.02] transition-transform" data-aos="zoom-in">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-award text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium dark:text-white text-slate-800 text-sm">Cyber Security Training</p>
+                        <p class="text-xs dark:text-gray-400 text-slate-500">Udemy • 2024</p>
+                    </div>
+                </div>
+                <div class="glass rounded-xl p-4 flex items-center gap-3 hover:scale-[1.02] transition-transform" data-aos="zoom-in" data-aos-delay="50">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-award text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium dark:text-white text-slate-800 text-sm">Django Python from Scratch</p>
+                        <p class="text-xs dark:text-gray-400 text-slate-500">Udemy • 2024</p>
+                    </div>
+                </div>
+                <div class="glass rounded-xl p-4 flex items-center gap-3 hover:scale-[1.02] transition-transform" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-award text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium dark:text-white text-slate-800 text-sm">Network Security</p>
+                        <p class="text-xs dark:text-gray-400 text-slate-500">Udemy • 2024</p>
+                    </div>
+                </div>
+                <div class="glass rounded-xl p-4 flex items-center gap-3 hover:scale-[1.02] transition-transform" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-award text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium dark:text-white text-slate-800 text-sm">Python & Ethical Hacking</p>
+                        <p class="text-xs dark:text-gray-400 text-slate-500">Udemy • 2024</p>
+                    </div>
+                </div>
+                <div class="glass rounded-xl p-4 flex items-center gap-3 hover:scale-[1.02] transition-transform" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-award text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium dark:text-white text-slate-800 text-sm">Setting Up Computer Networks & Servers</p>
+                        <p class="text-xs dark:text-gray-400 text-slate-500">TESDA • 2022</p>
+                    </div>
+                </div>
+                <div class="glass rounded-xl p-4 flex items-center gap-3 hover:scale-[1.02] transition-transform" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-award text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium dark:text-white text-slate-800 text-sm">Installing & Configuring Computer Systems</p>
+                        <p class="text-xs dark:text-gray-400 text-slate-500">TESDA • 2022</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PROJECTS SECTION ============ -->
+<section id="projects" class="relative py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="inline-block px-4 py-1.5 rounded-full dark:bg-pink-500/10 bg-pink-50 text-pink-500 font-mono text-sm mb-4">
+                <i class="fas fa-rocket mr-2"></i>Portfolio
+            </span>
+            <h2 class="text-4xl md:text-5xl font-bold dark:text-white text-slate-800">
+                Featured <span class="gradient-text">Projects</span>
+            </h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-12" data-aos="fade-up" x-data="{ activeFilter: 'all' }">
+            <button @click="activeFilter = 'all'; filterProjects('all')"
+                    :class="activeFilter === 'all' ? 'bg-gradient-to-r from-cyan-500 to-violet-500 text-white' : 'dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600'"
+                    class="px-5 py-2 rounded-xl text-sm font-medium transition-all hover:scale-105">
+                All
+            </button>
+            <button @click="activeFilter = 'web'; filterProjects('web')"
+                    :class="activeFilter === 'web' ? 'bg-gradient-to-r from-cyan-500 to-violet-500 text-white' : 'dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600'"
+                    class="px-5 py-2 rounded-xl text-sm font-medium transition-all hover:scale-105">
+                Web Dev
+            </button>
+            <button @click="activeFilter = 'system'; filterProjects('system')"
+                    :class="activeFilter === 'system' ? 'bg-gradient-to-r from-cyan-500 to-violet-500 text-white' : 'dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600'"
+                    class="px-5 py-2 rounded-xl text-sm font-medium transition-all hover:scale-105">
+                Systems
+            </button>
+            <button @click="activeFilter = 'design'; filterProjects('design')"
+                    :class="activeFilter === 'design' ? 'bg-gradient-to-r from-cyan-500 to-violet-500 text-white' : 'dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600'"
+                    class="px-5 py-2 rounded-xl text-sm font-medium transition-all hover:scale-105">
+                Design
+            </button>
+            <button @click="activeFilter = 'ai'; filterProjects('ai')"
+                    :class="activeFilter === 'ai' ? 'bg-gradient-to-r from-cyan-500 to-violet-500 text-white' : 'dark:bg-white/5 bg-slate-200/50 dark:text-gray-300 text-slate-600'"
+                    class="px-5 py-2 rounded-xl text-sm font-medium transition-all hover:scale-105">
+                AI / Automation
+            </button>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for project in projects %}
+            <div class="project-card tilt-card glass rounded-2xl overflow-hidden group" 
+                 data-category="{{ project.category }}"
+                 data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+                <!-- Project Image -->
+                <div class="relative h-48 overflow-hidden bg-gradient-to-br from-cyan-500/20 to-violet-500/20">
+                    {% if project.image %}
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center">
+                        <i class="fas fa-code text-4xl dark:text-white/20 text-slate-300"></i>
+                    </div>
+                    {% endif %}
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <div class="flex gap-2">
+                            {% if project.live_url %}
+                            <a href="{{ project.live_url }}" target="_blank" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-cyan-500 transition-colors">
+                                <i class="fas fa-external-link-alt text-sm"></i>
+                            </a>
+                            {% endif %}
+                            {% if project.github_url %}
+                            <a href="{{ project.github_url }}" target="_blank" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-cyan-500 transition-colors">
+                                <i class="fab fa-github text-sm"></i>
+                            </a>
+                            {% endif %}
+                            <button onclick="openProjectModal('{{ project.slug }}')" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-cyan-500 transition-colors">
+                                <i class="fas fa-expand text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Category Badge -->
+                    <div class="absolute top-3 right-3">
+                        <span class="px-2 py-1 rounded-lg bg-dark-950/50 text-white text-xs font-mono backdrop-blur-sm">{{ project.get_category_display }}</span>
+                    </div>
+                </div>
+                <!-- Card Content -->
+                <div class="p-5">
+                    <h3 class="font-bold text-lg dark:text-white text-slate-800 mb-2 group-hover:text-cyan-500 transition-colors">{{ project.title }}</h3>
+                    <p class="text-sm dark:text-gray-400 text-slate-500 mb-4 line-clamp-2">{{ project.short_description }}</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        {% for tech in project.tech_list %}
+                        <span class="px-2 py-0.5 rounded-md dark:bg-white/5 bg-slate-100 dark:text-gray-400 text-slate-500 text-xs">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Fallback static projects -->
+            <div class="project-card tilt-card glass rounded-2xl overflow-hidden group" data-category="web" data-aos="fade-up">
+                <div class="relative h-48 overflow-hidden bg-gradient-to-br from-cyan-500/20 to-violet-500/20">
+                    <div class="w-full h-full flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-4xl dark:text-white/20 text-slate-300"></i>
+                    </div>
+                    <div class="absolute top-3 right-3">
+                        <span class="px-2 py-1 rounded-lg bg-dark-950/50 text-white text-xs font-mono backdrop-blur-sm">Web Development</span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-bold text-lg dark:text-white text-slate-800 mb-2 group-hover:text-cyan-500 transition-colors">CRES System</h3>
+                    <p class="text-sm dark:text-gray-400 text-slate-500 mb-4 line-clamp-2">Client Relations and Engagement System – A secure, AI-supported complaint management platform used by DSWD Caraga.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded-md dark:bg-white/5 bg-slate-100 dark:text-gray-400 text-slate-500 text-xs">Django</span>
+                        <span class="px-2 py-0.5 rounded-md dark:bg-white/5 bg-slate-100 dark:text-gray-400 text-slate-500 text-xs">Python</span>
+                        <span class="px-2 py-0.5 rounded-md dark:bg-white/5 bg-slate-100 dark:text-gray-400 text-slate-500 text-xs">PostgreSQL</span>
+                        <span class="px-2 py-0.5 rounded-md dark:bg-white/5 bg-slate-100 dark:text-gray-400 text-slate-500 text-xs">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card tilt-card glass rounded-2xl overflow-hidden group" data-category="system" data-aos="fade-up" data-aos-delay="100">
+                <div class="relative h-48 overflow-hidden bg-gradient-to-br from-violet-500/20 to-pink-500/20">
+                    <div class="w-full h-full flex items-center justify-center">
+                        <i class="fas fa-book text-4xl dark:text-white/20 text-slate-300"></i>
+                    </div>
+                    <div class="absolute top-3 right-3">
+                        <span class="px-2 py-1 rounded-lg bg-dark-950/50 text-white text-xs font-mono backdrop-blur-sm">Systems</span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-bold text-lg dark:text-white text-slate-800 mb-2 group-hover:text-cyan-500 transition-colors">Library System</h3>
+                    <p class="text-sm dark:text-gray-400 text-slate-500 mb-4 line-clamp-2">Django-based internal library management system with book tracking, borrower management, and reporting.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded-md dark:bg-white/5 bg-slate-100 dark:text-gray-400 text-slate-500 text-xs">Django</span>
+                        <span class="px-2 py-0.5 rounded-md dark:bg-white/5 bg-slate-100 dark:text-gray-400 text-slate-500 text-xs">SQLite</span>
+                        <span class="px-2 py-0.5 rounded-md dark:bg-white/5 bg-slate-100 dark:text-gray-400 text-slate-500 text-xs">HTML/CSS</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card tilt-card glass rounded-2xl overflow-hidden group" data-category="system" data-aos="fade-up" data-aos-delay="200">
+                <div class="relative h-48 overflow-hidden bg-gradient-to-br from-green-500/20 to-cyan-500/20">
+                    <div class="w-full h-full flex items-center justify-center">
+                        <i class="fas fa-clipboard-list text-4xl dark:text-white/20 text-slate-300"></i>
+                    </div>
+                    <div class="absolute top-3 right-3">
+                        <span class="px-2 py-1 rounded-lg bg-dark-950/50 text-white text-xs font-mono backdrop-blur-sm">Systems</span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-bold text-lg dark:text-white text-slate-800 mb-2 group-hover:text-cyan-500 transition-colors">Tracking Records System</h3>
+                    <p class="text-sm dark:text-gray-400 text-slate-500 mb-4 line-clamp-2">Custom Django system for academic record tracking with secure authentication and real-time data management.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded-md dark:bg-white/5 bg-slate-100 dark:text-gray-400 text-slate-500 text-xs">Django</span>
+                        <span class="px-2 py-0.5 rounded-md dark:bg-white/5 bg-slate-100 dark:text-gray-400 text-slate-500 text-xs">MySQL</span>
+                        <span class="px-2 py-0.5 rounded-md dark:bg-white/5 bg-slate-100 dark:text-gray-400 text-slate-500 text-xs">Bootstrap</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div id="projectModal" 
+         class="fixed inset-0 z-[100] hidden items-center justify-center p-4"
+         onclick="if(event.target===this) closeProjectModal()">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-2xl glass rounded-2xl p-8 transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg dark:bg-white/5 bg-slate-200 flex items-center justify-center dark:text-gray-400 text-slate-500 hover:text-red-500 transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody">
+                <div class="animate-pulse">
+                    <div class="h-6 dark:bg-white/10 bg-slate-200 rounded w-1/2 mb-4"></div>
+                    <div class="h-4 dark:bg-white/10 bg-slate-200 rounded w-1/4 mb-6"></div>
+                    <div class="space-y-2">
+                        <div class="h-3 dark:bg-white/10 bg-slate-200 rounded"></div>
+                        <div class="h-3 dark:bg-white/10 bg-slate-200 rounded w-5/6"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ TESTIMONIALS SECTION ============ -->
+<section id="testimonials" class="relative py-24 lg:py-32 dark:bg-dark-900/50 bg-slate-100/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="inline-block px-4 py-1.5 rounded-full dark:bg-yellow-500/10 bg-yellow-50 text-yellow-500 font-mono text-sm mb-4">
+                <i class="fas fa-quote-left mr-2"></i>Testimonials
+            </span>
+            <h2 class="text-4xl md:text-5xl font-bold dark:text-white text-slate-800">
+                What People <span class="gradient-text">Say</span>
+            </h2>
+        </div>
+
+        <!-- Testimonial Carousel -->
+        <div x-data="carousel()" class="relative max-w-4xl mx-auto" data-aos="fade-up">
+            <div class="overflow-hidden">
+                <div class="flex transition-transform duration-500 ease-out" :style="'transform: translateX(-' + (current * 100) + '%)'">
+                    {% for testimonial in testimonials %}
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="glass rounded-2xl p-8 text-center">
+                            <!-- Avatar -->
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-cyan-500 to-violet-500 p-0.5 mx-auto mb-6">
+                                <div class="w-full h-full rounded-full dark:bg-dark-900 bg-white flex items-center justify-center overflow-hidden">
+                                    {% if testimonial.avatar %}
+                                    <img src="{{ testimonial.avatar.url }}" alt="{{ testimonial.name }}" class="w-full h-full object-cover">
+                                    {% else %}
+                                    <span class="text-2xl font-bold gradient-text">{{ testimonial.name.0 }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <!-- Stars -->
+                            <div class="flex justify-center gap-1 mb-4">
+                                {% for i in "12345" %}
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                {% endfor %}
+                            </div>
+                            <!-- Quote -->
+                            <p class="dark:text-gray-300 text-slate-600 text-lg italic leading-relaxed mb-6">"{{ testimonial.content }}"</p>
+                            <!-- Name -->
+                            <h4 class="font-bold dark:text-white text-slate-800">{{ testimonial.name }}</h4>
+                            <p class="text-sm dark:text-gray-400 text-slate-500">{{ testimonial.role }}{% if testimonial.organization %} • {{ testimonial.organization }}{% endif %}</p>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="glass rounded-2xl p-8 text-center">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-cyan-500 to-violet-500 p-0.5 mx-auto mb-6">
+                                <div class="w-full h-full rounded-full dark:bg-dark-900 bg-white flex items-center justify-center">
+                                    <span class="text-2xl font-bold gradient-text">R</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-center gap-1 mb-4">
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                            </div>
+                            <p class="dark:text-gray-300 text-slate-600 text-lg italic leading-relaxed mb-6">"Karl Kevin is an exceptional developer who consistently delivers high-quality systems. His work on CRES has been transformative for our operations."</p>
+                            <h4 class="font-bold dark:text-white text-slate-800">Regional Director</h4>
+                            <p class="text-sm dark:text-gray-400 text-slate-500">DSWD Caraga</p>
+                        </div>
+                    </div>
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="glass rounded-2xl p-8 text-center">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-cyan-500 to-violet-500 p-0.5 mx-auto mb-6">
+                                <div class="w-full h-full rounded-full dark:bg-dark-900 bg-white flex items-center justify-center">
+                                    <span class="text-2xl font-bold gradient-text">D</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-center gap-1 mb-4">
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                            </div>
+                            <p class="dark:text-gray-300 text-slate-600 text-lg italic leading-relaxed mb-6">"His ability to combine AI innovation with traditional development makes him a valuable asset to any team. Highly recommended for complex web projects."</p>
+                            <h4 class="font-bold dark:text-white text-slate-800">Department Head</h4>
+                            <p class="text-sm dark:text-gray-400 text-slate-500">SJIT</p>
+                        </div>
+                    </div>
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="glass rounded-2xl p-8 text-center">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-cyan-500 to-violet-500 p-0.5 mx-auto mb-6">
+                                <div class="w-full h-full rounded-full dark:bg-dark-900 bg-white flex items-center justify-center">
+                                    <span class="text-2xl font-bold gradient-text">A</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-center gap-1 mb-4">
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                            </div>
+                            <p class="dark:text-gray-300 text-slate-600 text-lg italic leading-relaxed mb-6">"Kevin helped us implement our online learning systems smoothly. His technical support and patience with our staff made the digital transition seamless."</p>
+                            <h4 class="font-bold dark:text-white text-slate-800">School Administrator</h4>
+                            <p class="text-sm dark:text-gray-400 text-slate-500">Quipper Philippines Partner School</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Carousel Controls -->
+            <button @click="prev()" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-10 h-10 rounded-full dark:bg-white/5 bg-white shadow-lg flex items-center justify-center dark:text-white text-slate-800 hover:bg-cyan-500 hover:text-white transition-all">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button @click="next()" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-10 h-10 rounded-full dark:bg-white/5 bg-white shadow-lg flex items-center justify-center dark:text-white text-slate-800 hover:bg-cyan-500 hover:text-white transition-all">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Dots -->
+            <div class="flex justify-center gap-2 mt-8">
+                <template x-for="i in totalSlides" :key="i">
+                    <button @click="current = i - 1"
+                            :class="current === i - 1 ? 'w-8 bg-cyan-500' : 'w-2 dark:bg-white/20 bg-slate-300'"
+                            class="h-2 rounded-full transition-all duration-300"></button>
+                </template>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONTACT SECTION ============ -->
+<section id="contact" class="relative py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="inline-block px-4 py-1.5 rounded-full dark:bg-green-500/10 bg-green-50 text-green-500 font-mono text-sm mb-4">
+                <i class="fas fa-paper-plane mr-2"></i>Contact
+            </span>
+            <h2 class="text-4xl md:text-5xl font-bold dark:text-white text-slate-800">
+                Let's Work <span class="gradient-text">Together</span>
+            </h2>
+            <p class="mt-4 dark:text-gray-400 text-slate-500 max-w-2xl mx-auto">
+                Have a project in mind or want to discuss opportunities? Drop me a message and I'll get back to you as soon as possible.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-5 gap-12">
+            <!-- Contact Info -->
+            <div class="lg:col-span-2 space-y-6" data-aos="fade-right">
+                <div class="glass rounded-2xl p-6 flex items-center gap-4 hover:scale-[1.02] transition-transform">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-envelope text-white"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm dark:text-gray-400 text-slate-500">Email</p>
+                        <a href="mailto:karlkevincbacon@gmail.com" class="font-medium dark:text-white text-slate-800 hover:text-cyan-500 transition-colors">karlkevincbacon@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 flex items-center gap-4 hover:scale-[1.02] transition-transform">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-phone text-white"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm dark:text-gray-400 text-slate-500">Phone</p>
+                        <p class="font-medium dark:text-white text-slate-800">+63 957 766 6517</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 flex items-center gap-4 hover:scale-[1.02] transition-transform">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-map-marker-alt text-white"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm dark:text-gray-400 text-slate-500">Location</p>
+                        <p class="font-medium dark:text-white text-slate-800">Butuan City, Philippines</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 flex items-center gap-4 hover:scale-[1.02] transition-transform">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center flex-shrink-0">
+                        <i class="fab fa-linkedin-in text-white"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm dark:text-gray-400 text-slate-500">LinkedIn</p>
+                        <a href="https://linkedin.com/in/karl-kevin-bacon-595131327" target="_blank" class="font-medium dark:text-white text-slate-800 hover:text-cyan-500 transition-colors">Karl Kevin Bacon</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="lg:col-span-3" data-aos="fade-left"
+                 x-data="contactForm()">
+                <div class="glass rounded-2xl p-8">
+                    <form @submit.prevent="submitForm()">
+                        {% csrf_token %}
+                        <!-- Name -->
+                        <div class="relative mb-8">
+                            <input type="text" x-model="formData.name" required
+                                   class="peer w-full bg-transparent border-b-2 dark:border-gray-600 border-slate-300 dark:text-white text-slate-800 py-3 px-1 focus:border-cyan-400 focus:outline-none transition-colors duration-300"
+                                   placeholder=" " id="contact-name">
+                            <label for="contact-name"
+                                   class="absolute left-1 top-3 dark:text-gray-500 text-slate-400 text-sm transition-all duration-300 pointer-events-none peer-focus:-top-4 peer-focus:text-xs peer-focus:text-cyan-400 peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-cyan-400">
+                                Your Name
+                            </label>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="relative mb-8">
+                            <input type="email" x-model="formData.email" required
+                                   class="peer w-full bg-transparent border-b-2 dark:border-gray-600 border-slate-300 dark:text-white text-slate-800 py-3 px-1 focus:border-cyan-400 focus:outline-none transition-colors duration-300"
+                                   placeholder=" " id="contact-email">
+                            <label for="contact-email"
+                                   class="absolute left-1 top-3 dark:text-gray-500 text-slate-400 text-sm transition-all duration-300 pointer-events-none peer-focus:-top-4 peer-focus:text-xs peer-focus:text-cyan-400 peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-cyan-400">
+                                Email Address
+                            </label>
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="relative mb-8">
+                            <input type="text" x-model="formData.subject" required
+                                   class="peer w-full bg-transparent border-b-2 dark:border-gray-600 border-slate-300 dark:text-white text-slate-800 py-3 px-1 focus:border-cyan-400 focus:outline-none transition-colors duration-300"
+                                   placeholder=" " id="contact-subject">
+                            <label for="contact-subject"
+                                   class="absolute left-1 top-3 dark:text-gray-500 text-slate-400 text-sm transition-all duration-300 pointer-events-none peer-focus:-top-4 peer-focus:text-xs peer-focus:text-cyan-400 peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-cyan-400">
+                                Subject
+                            </label>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="relative mb-8">
+                            <textarea x-model="formData.message" required rows="4"
+                                      class="peer w-full bg-transparent border-b-2 dark:border-gray-600 border-slate-300 dark:text-white text-slate-800 py-3 px-1 focus:border-cyan-400 focus:outline-none transition-colors duration-300 resize-none"
+                                      placeholder=" " id="contact-message"></textarea>
+                            <label for="contact-message"
+                                   class="absolute left-1 top-3 dark:text-gray-500 text-slate-400 text-sm transition-all duration-300 pointer-events-none peer-focus:-top-4 peer-focus:text-xs peer-focus:text-cyan-400 peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-cyan-400">
+                                Your Message
+                            </label>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit"
+                                :disabled="sending"
+                                class="group relative w-full py-4 px-8 bg-gradient-to-r from-cyan-500 to-violet-500 rounded-xl text-white font-semibold overflow-hidden transition-all hover:shadow-lg hover:shadow-cyan-500/25 hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100">
+                            <span class="relative z-10 flex items-center justify-center gap-2">
+                                <template x-if="!sending && !sent">
+                                    <span class="flex items-center gap-2">
+                                        Send Message
+                                        <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                                    </span>
+                                </template>
+                                <template x-if="sending">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fas fa-spinner fa-spin"></i> Sending...
+                                    </span>
+                                </template>
+                                <template x-if="sent">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fas fa-check"></i> Message Sent!
+                                    </span>
+                                </template>
+                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-violet-500 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </button>
+
+                        <!-- Success message -->
+                        <div x-show="sent" x-transition:enter="transition ease-out duration-300"
+                             x-transition:enter-start="opacity-0 translate-y-4"
+                             x-transition:enter-end="opacity-100 translate-y-0"
+                             class="mt-4 p-4 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-center text-sm">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span x-text="successMessage"></span>
+                        </div>
+
+                        <!-- Error message -->
+                        <div x-show="error" x-transition class="mt-4 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-center text-sm">
+                            <i class="fas fa-exclamation-circle mr-2"></i>
+                            <span x-text="errorMessage"></span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative py-12 dark:bg-dark-900/50 bg-slate-100/50 border-t dark:border-white/5 border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Logo -->
+            <a href="#hero" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-500 flex items-center justify-center font-bold text-white text-lg group-hover:scale-110 transition-transform">
+                    K
+                </div>
+                <span class="font-bold text-lg dark:text-white text-slate-800">
+                    Kevin<span class="text-cyan-500">.dev</span>
+                </span>
+            </a>
+
+            <!-- Social -->
+            <div class="flex gap-3">
+                <a href="https://linkedin.com/in/karl-kevin-bacon-595131327" target="_blank" class="w-10 h-10 rounded-xl dark:bg-white/5 bg-slate-200 flex items-center justify-center dark:text-gray-400 text-slate-500 hover:text-cyan-500 hover:bg-cyan-500/10 transition-all">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/kkcbacon" target="_blank" class="w-10 h-10 rounded-xl dark:bg-white/5 bg-slate-200 flex items-center justify-center dark:text-gray-400 text-slate-500 hover:text-cyan-500 hover:bg-cyan-500/10 transition-all">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="mailto:karlkevincbacon@gmail.com" class="w-10 h-10 rounded-xl dark:bg-white/5 bg-slate-200 flex items-center justify-center dark:text-gray-400 text-slate-500 hover:text-cyan-500 hover:bg-cyan-500/10 transition-all">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+
+            <!-- Copyright -->
+            <p class="text-sm dark:text-gray-500 text-slate-400">
+                &copy; <span x-text="new Date().getFullYear()"></span> Karl Kevin Bacon. Built with
+                <i class="fas fa-heart text-red-500 text-xs"></i> & Django
+            </p>
+        </div>
+    </div>
+</footer>
+
+<!-- ============ CURSOR FOLLOWER ============ -->
+<div id="cursor-follower" class="fixed w-6 h-6 rounded-full border-2 border-cyan-500/50 pointer-events-none z-[999] hidden lg:block transition-transform duration-150 ease-out mix-blend-difference"
+     style="transform: translate(-50%, -50%)"></div>
+
+<!-- ============ SCRIPTS ============ -->
+
+<!-- Alpine.js (with intersect plugin for scroll-triggered animations) -->
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<!-- tsParticles -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+
+<!-- Vanilla Tilt -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+<script>
+// ====== Alpine.js Components ======
+
+// Typewriter effect
+function typewriter() {
+    return {
+        phrases: [
+            'Full-Stack Developer',
+            'AI Enthusiast',
+            'Django Specialist',
+            'IT Specialist',
+            'UI/UX Designer',
+            'Cybersecurity Practitioner',
+        ],
+        displayText: '',
+        phraseIndex: 0,
+        charIndex: 0,
+        isDeleting: false,
+        typeSpeed: 80,
+
+        start() {
+            this.type();
+        },
+
+        type() {
+            const currentPhrase = this.phrases[this.phraseIndex];
+
+            if (this.isDeleting) {
+                this.displayText = currentPhrase.substring(0, this.charIndex - 1);
+                this.charIndex--;
+            } else {
+                this.displayText = currentPhrase.substring(0, this.charIndex + 1);
+                this.charIndex++;
+            }
+
+            let speed = this.isDeleting ? 40 : this.typeSpeed;
+
+            if (!this.isDeleting && this.charIndex === currentPhrase.length) {
+                speed = 2000;
+                this.isDeleting = true;
+            } else if (this.isDeleting && this.charIndex === 0) {
+                this.isDeleting = false;
+                this.phraseIndex = (this.phraseIndex + 1) % this.phrases.length;
+                speed = 500;
+            }
+
+            setTimeout(() => this.type(), speed);
+        }
+    };
+}
+
+// Counter animation
+function counter(target) {
+    return {
+        current: 0,
+        target: target,
+        start() {
+            const duration = 2000;
+            const step = target / (duration / 16);
+            const interval = setInterval(() => {
+                this.current += step;
+                if (this.current >= this.target) {
+                    this.current = this.target;
+                    clearInterval(interval);
+                }
+            }, 16);
+        }
+    };
+}
+
+// Testimonial carousel
+function carousel() {
+    const count = document.querySelectorAll('#testimonials .flex-shrink-0').length || 3;
+    return {
+        current: 0,
+        totalSlides: count,
+        autoplayInterval: null,
+
+        init() {
+            this.autoplay();
+        },
+
+        next() {
+            this.current = (this.current + 1) % this.totalSlides;
+            this.resetAutoplay();
+        },
+
+        prev() {
+            this.current = (this.current - 1 + this.totalSlides) % this.totalSlides;
+            this.resetAutoplay();
+        },
+
+        autoplay() {
+            this.autoplayInterval = setInterval(() => this.next(), 5000);
+        },
+
+        resetAutoplay() {
+            clearInterval(this.autoplayInterval);
+            this.autoplay();
+        }
+    };
+}
+
+// Contact form
+function contactForm() {
+    return {
+        formData: { name: '', email: '', subject: '', message: '' },
+        sending: false,
+        sent: false,
+        error: false,
+        successMessage: '',
+        errorMessage: '',
+
+        async submitForm() {
+            this.sending = true;
+            this.error = false;
+            this.sent = false;
+
+            try {
+                const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+                const response = await fetch('/api/contact/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken,
+                    },
+                    body: JSON.stringify(this.formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    this.sent = true;
+                    this.successMessage = data.message;
+                    this.formData = { name: '', email: '', subject: '', message: '' };
+                    setTimeout(() => this.sent = false, 5000);
+                } else {
+                    this.error = true;
+                    this.errorMessage = data.message || 'Something went wrong. Please try again.';
+                }
+            } catch (err) {
+                this.error = true;
+                this.errorMessage = 'Network error. Please check your connection.';
+            } finally {
+                this.sending = false;
+            }
+        }
+    };
+}
+
+// ====== Initialize on DOM Ready ======
+document.addEventListener('DOMContentLoaded', function() {
+
+    // AOS
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 50,
+        easing: 'ease-out-cubic',
+    });
+
+    // tsParticles
+    if (typeof tsParticles !== 'undefined') {
+        tsParticles.load("particles-js", {
+            fullScreen: false,
+            background: { color: "transparent" },
+            particles: {
+                number: { value: 60, density: { enable: true, area: 1000 } },
+                color: { value: ["#06b6d4", "#8b5cf6", "#f472b6"] },
+                shape: { type: "circle" },
+                opacity: { value: 0.3, random: { enable: true, minimumValue: 0.1 } },
+                size: { value: 2, random: { enable: true, minimumValue: 0.5 } },
+                move: {
+                    enable: true, speed: 0.8, direction: "none",
+                    outModes: { default: "bounce" },
+                },
+                links: {
+                    enable: true, distance: 150,
+                    color: "#06b6d4", opacity: 0.1, width: 1,
+                },
+            },
+            interactivity: {
+                events: {
+                    onHover: { enable: true, mode: "grab" },
+                    onClick: { enable: true, mode: "push" },
+                },
+                modes: {
+                    grab: { distance: 150, links: { opacity: 0.3 } },
+                    push: { quantity: 3 },
+                },
+            },
+            detectRetina: true,
+        });
+    }
+
+    // GSAP ScrollTrigger animations
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Parallax hero elements
+        gsap.to('#particles-js', {
+            scrollTrigger: {
+                trigger: '#hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 1,
+            },
+            y: 200,
+            opacity: 0,
+        });
+
+        // Section reveals
+        gsap.utils.toArray('section:not(#hero)').forEach(section => {
+            gsap.from(section, {
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 80%',
+                    toggleActions: 'play none none none',
+                },
+                opacity: 0.8,
+                y: 30,
+                duration: 0.8,
+                ease: 'power2.out',
+            });
+        });
+    }
+
+    // Vanilla Tilt for project cards
+    if (typeof VanillaTilt !== 'undefined') {
+        VanillaTilt.init(document.querySelectorAll('.tilt-card'), {
+            max: 8,
+            speed: 400,
+            glare: true,
+            'max-glare': 0.1,
+            perspective: 1000,
+        });
+    }
+
+    // Custom cursor follower
+    const cursor = document.getElementById('cursor-follower');
+    if (cursor && window.innerWidth > 1024) {
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Scale up on hoverable elements
+        document.querySelectorAll('a, button, .tilt-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%, -50%) scale(2)');
+            el.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%, -50%) scale(1)');
+        });
+    }
+
+    // Active nav highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function highlightNav() {
+        const scrollY = window.scrollY + 100;
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
+
+            if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                navLinks.forEach(link => {
+                    link.classList.remove('!text-cyan-500', 'dark:!text-cyan-400');
+                    if (link.getAttribute('href') === '#' + sectionId) {
+                        link.classList.add('!text-cyan-500', 'dark:!text-cyan-400');
+                    }
+                });
+            }
+        });
+    }
+    window.addEventListener('scroll', highlightNav);
+    highlightNav();
+});
+
+// ====== Project Modal ======
+function openProjectModal(slug) {
+    const modal = document.getElementById('projectModal');
+    const content = document.getElementById('modalContent');
+    const body = document.getElementById('modalBody');
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+
+    setTimeout(() => {
+        content.classList.remove('scale-95', 'opacity-0');
+        content.classList.add('scale-100', 'opacity-100');
+    }, 10);
+
+    fetch(`/api/projects/${slug}/`)
+        .then(r => r.json())
+        .then(data => {
+            body.innerHTML = `
+                ${data.image ? `<img src="${data.image}" alt="${data.title}" class="w-full h-48 object-cover rounded-xl mb-6">` : ''}
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-500 text-xs font-mono">${data.category}</span>
+                <h3 class="text-2xl font-bold dark:text-white text-slate-800 mt-3 mb-2">${data.title}</h3>
+                <p class="dark:text-gray-300 text-slate-600 leading-relaxed mb-6">${data.full_description}</p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    ${data.technologies.map(t => `<span class="px-3 py-1 rounded-lg dark:bg-white/5 bg-slate-100 dark:text-gray-300 text-slate-600 text-sm">${t}</span>`).join('')}
+                </div>
+                <div class="flex gap-3">
+                    ${data.live_url ? `<a href="${data.live_url}" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-violet-500 rounded-xl text-white text-sm font-medium hover:scale-105 transition-transform"><i class="fas fa-external-link-alt"></i>Live Demo</a>` : ''}
+                    ${data.github_url ? `<a href="${data.github_url}" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 dark:bg-white/5 bg-slate-200 rounded-xl dark:text-white text-slate-800 text-sm font-medium hover:scale-105 transition-transform"><i class="fab fa-github"></i>Source Code</a>` : ''}
+                </div>
+            `;
+        })
+        .catch(() => {
+            body.innerHTML = '<p class="text-center dark:text-gray-400 text-slate-500">Could not load project details.</p>';
+        });
+}
+
+function closeProjectModal() {
+    const modal = document.getElementById('projectModal');
+    const content = document.getElementById('modalContent');
+    content.classList.add('scale-95', 'opacity-0');
+    content.classList.remove('scale-100', 'opacity-100');
+    setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+    }, 300);
+}
+
+// ====== Project Filter ======
+function filterProjects(category) {
+    const cards = document.querySelectorAll('.project-card');
+    cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+            card.style.display = '';
+            card.style.animation = 'slideUp 0.4s ease-out';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+</script>
+
+</body>
+</html>
